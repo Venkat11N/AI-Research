@@ -24,7 +24,7 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:root@postgres:5432/ai_research
       JWT_SECRET: supersecret
-      OPENROUTER_API_KEY: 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
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
 
 volumes:
   pgdata:
