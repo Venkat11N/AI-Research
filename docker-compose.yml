@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: ai_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: ai_research
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: ai_backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://postgres:root@postgres:5432/ai_research
+      JWT_SECRET: supersecret
+      OPENROUTER_API_KEY: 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
+
+volumes:
+  pgdata:
