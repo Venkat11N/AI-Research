@@ -5,6 +5,8 @@ import { pool } from "./src/config/db";
 import authRoutes from "./src/routes/auth";
 import userRoutes from "./src/routes/user"
 import chatRoutes from "./src/routes/chat"
+
+
 dotenv.config();
 
 const app = express();

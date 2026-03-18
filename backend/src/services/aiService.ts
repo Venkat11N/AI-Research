@@ -25,30 +25,17 @@ const client = new OpenAI({
   },
 });
 
-export const generateResponse = async (prompt: string): Promise<string> => {
-
+export const generateResponse = async (messages: any[]): Promise<string> => {
   try {
     const completion = await client.chat.completions.create({
       model: model,
-      messages: [
-        {
-          role: "system",
-          content: "You are a helpful assistant. Format your response in markdown. Use # for headers.",
-        },
-        { role: "user", content: prompt },
-      ],
+      messages: messages,
     });
 
-
-    const choice = completion.choices[0];
-    if (!choice) {
-      throw new Error("AI response did not contain any choices.");
-    }
-
-    return choice.message.content ?? "";
+    const choice = completion.choices[0]?.message?.content ?? "";
+    return choice;
   } catch (error) {
-    console.error("Error calling OpenAI service:", error);
-
-    throw new Error("Failed to get response from AI service.");
+    console.error("Error calling OpenAI service.", error);
+    throw new Error("Failed to get response from AI service.")
   }
 };

@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const pool = new Pool({
-  host: "localhost",
+  host: process.env.DATABASE_URL,
   port: 5432,
   user: "postgres",
   password: "root",
